@@ -102,10 +102,6 @@ public final class BuildContext {
 		canvas.set(x, y, z, state);
 	}
 
-	public void air(int x, int y, int z) {
-		canvas.set(x, y, z, Blocks.AIR);
-	}
-
 	public BlockState peek(int x, int y, int z) {
 		return canvas.peek(x, y, z);
 	}
@@ -170,10 +166,6 @@ public final class BuildContext {
 		canvas.set(x, y, z, block.getDefaultState().with(SlabBlock.TYPE, top ? SlabType.TOP : SlabType.BOTTOM));
 	}
 
-	public void doubleSlab(int x, int y, int z, Block block) {
-		canvas.set(x, y, z, block.getDefaultState().with(SlabBlock.TYPE, SlabType.DOUBLE));
-	}
-
 	/** Places a log or pillar block along an axis; other blocks are placed as they are. */
 	public void pillar(int x, int y, int z, Block block, Direction.Axis axis) {
 		BlockState state = block.getDefaultState();
@@ -233,11 +225,6 @@ public final class BuildContext {
 		canvas.set(x, y, z, state);
 	}
 
-	public void wallTorch(int x, int y, int z, Direction facing) {
-		BlockState state = Blocks.WALL_TORCH.getDefaultState().with(Properties.HORIZONTAL_FACING, facing);
-		canvas.set(x, y, z, state);
-	}
-
 	/** Places furniture and other blocks that only care about which way they face. */
 	public void facing(int x, int y, int z, Block block, Direction direction) {
 		BlockState state = block.getDefaultState();
@@ -291,17 +278,9 @@ public final class BuildContext {
 		}
 	}
 
-	/** Clears space for the build, including any hillside or trees it runs into. */
-	public void clearSpace(int x1, int z1, int x2, int z2, int y1, int y2) {
-		clear(x1, y1, z1, x2, y2, z2);
-	}
-
+	/** Local y of the first free space above the terrain in this column. */
 	public int terrainY(int x, int z) {
 		return canvas.terrainY(x, z);
-	}
-
-	public int surfaceY(int x, int z) {
-		return canvas.surfaceY(x, z);
 	}
 
 	// ---------------------------------------------------------------- round shapes
@@ -352,20 +331,6 @@ public final class BuildContext {
 		}
 
 		fill((int) Math.floor(cx), y, (int) Math.floor(cz), (int) Math.floor(cx), y, (int) Math.floor(cz), block);
-	}
-
-	/** Upper half of a sphere, used for domes. */
-	public void dome(double cx, double cz, double radius, int baseY, Block block) {
-		for (int dy = 0; dy <= (int) Math.ceil(radius); dy++) {
-			double ringRadius = Math.sqrt(Math.max(0.0, radius * radius - dy * dy));
-
-			if (ringRadius < 0.5) {
-				fill((int) Math.floor(cx), baseY + dy, (int) Math.floor(cz), (int) Math.floor(cx), baseY + dy, (int) Math.floor(cz), block);
-				break;
-			}
-
-			circle(cx, cz, ringRadius, baseY + dy, block);
-		}
 	}
 
 	// ---------------------------------------------------------------- roofs
@@ -468,12 +433,6 @@ public final class BuildContext {
 		}
 	}
 
-	/** Flat roof with a walkable surface and a low parapet around the edge. */
-	public void flatRoof(int x1, int z1, int x2, int z2, int y) {
-		plate(x1, z1, x2, z2, y, palette.roof());
-		ring(x1, z1, x2, z2, y + 1, palette.wallSlab());
-	}
-
 	/** Battlements: alternating merlons and gaps around a rectangle. */
 	public void crenellation(int x1, int z1, int x2, int z2, int y) {
 		int minX = Math.min(x1, x2);
@@ -506,10 +465,4 @@ public final class BuildContext {
 		}
 	}
 
-	/** Straight run of stairs climbing in +z, used for entrances and interiors. */
-	public void stairRun(int x, int y, int z, int steps, Block block) {
-		for (int i = 0; i < steps; i++) {
-			stairs(x, y + i, z + i, block, Direction.SOUTH, false);
-		}
-	}
 }
