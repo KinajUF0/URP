@@ -20,6 +20,9 @@ import ru.kinaj.urpbuilds.query.SizeClass;
 public final class MansionGenerator implements Generator {
 	private static final int STOREY = 5;
 
+	/** Depth of the double height entrance hall, which upper floors have to leave alone. */
+	private static final int HALL_VOID_BACK = 3;
+
 	@Override
 	public Dimensions dimensions(BuildQuery query, Random random) {
 		int width = query.size().scaleOdd(21);
@@ -238,7 +241,7 @@ public final class MansionGenerator implements Generator {
 		Palette palette = context.palette();
 		int hallHalf = Math.min(4, half - 2);
 		int hallBack = Math.min(back - 2, 2 + STOREY + 1);
-		int voidBack = Math.min(3, hallBack);
+		int voidBack = Math.min(HALL_VOID_BACK, hallBack);
 
 		context.clear(-hallHalf, 1, 1, hallHalf, STOREY - 1, hallBack);
 
@@ -302,7 +305,8 @@ public final class MansionGenerator implements Generator {
 
 		for (int floor = 0; floor < floors; floor++) {
 			int base = floor * STOREY;
-			int roomFront = floor == 0 ? 4 + STOREY + 1 : 2;
+			// Ground floor rooms start behind the staircase, upper floors behind the hall void.
+			int roomFront = floor == 0 ? 4 + STOREY + 1 : HALL_VOID_BACK + 2;
 
 			if (roomFront >= back - 3) {
 				continue;

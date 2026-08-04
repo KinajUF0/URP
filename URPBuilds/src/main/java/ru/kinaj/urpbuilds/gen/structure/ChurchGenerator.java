@@ -119,6 +119,8 @@ public final class ChurchGenerator implements Generator {
 
 		context.set(0, towerTop - 2, -towerDepth / 2, Blocks.BELL);
 		context.plate(-towerHalf, -towerDepth, towerHalf, 0, towerTop, palette.floor());
+		// Hatch above the ladder, otherwise the belfry roof cannot be reached.
+		context.clear(0, towerTop, -1, 0, towerTop, -1);
 		context.crenellation(-towerHalf, -towerDepth, towerHalf, 0, towerTop + 1);
 		spire(context, towerHalf, towerDepth, towerTop + 2);
 
