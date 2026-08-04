@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "urpbuilds",
+	"version": "${version}",
+	"name": "URPBuilds",
+	"description": "Вводи текстовый запрос — получай готовую постройку. Особняки, дома, башни, замки и многое другое строится прямо перед тобой поблочно, без лагов сервера.",
+	"authors": [
+		"Kinaj"
+	],
+	"contact": {
+		"sources": "https://github.com/KinajUF0/URP"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.kinaj.urpbuilds.URPBuilds"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
