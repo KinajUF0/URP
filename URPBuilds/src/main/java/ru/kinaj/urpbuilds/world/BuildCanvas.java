@@ -1,5 +1,7 @@
 package ru.kinaj.urpbuilds.world;
 
+import it.unimi.dsi.fastutil.longs.Long2IntMap;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
@@ -16,8 +18,10 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.Heightmap;
+import net.minecraft.world.chunk.WorldChunk;
 
 /**
  * Collects the blocks of one structure and writes them to the world in a single pass.
@@ -40,14 +44,9 @@ public final class BuildCanvas {
 	private final BlockPos origin;
 	private final BlockRotation rotation;
 	private final Long2ObjectLinkedOpenHashMap<BlockState> pending = new Long2ObjectLinkedOpenHashMap<>();
+	private final Long2IntMap terrainCache = new Long2IntOpenHashMap();
 
 	private boolean truncated;
-	private int minX = Integer.MAX_VALUE;
-	private int minY = Integer.MAX_VALUE;
-	private int minZ = Integer.MAX_VALUE;
-	private int maxX = Integer.MIN_VALUE;
-	private int maxY = Integer.MIN_VALUE;
-	private int maxZ = Integer.MIN_VALUE;
 
 	public BuildCanvas(ServerWorld world, BlockPos origin, BlockRotation rotation) {
 		this.world = world;
@@ -120,12 +119,6 @@ public final class BuildCanvas {
 		}
 
 		pending.put(pos.asLong(), state.rotate(rotation));
-		minX = Math.min(minX, x);
-		minY = Math.min(minY, y);
-		minZ = Math.min(minZ, z);
-		maxX = Math.max(maxX, x);
-		maxY = Math.max(maxY, y);
-		maxZ = Math.max(maxZ, z);
 	}
 
 	public void set(int x, int y, int z, Block block) {
@@ -139,36 +132,31 @@ public final class BuildCanvas {
 		return staged != null ? staged : world.getBlockState(pos);
 	}
 
-	/** Local y of the first free space above the terrain in this column, ignoring water. */
+	/** Local y of the first free space above the solid terrain in this column, ignoring water. */
 	public int terrainY(int x, int z) {
+		return sample(x, z, Heightmap.Type.OCEAN_FLOOR, terrainCache) - origin.getY();
+	}
+
+	/**
+	 * Reads a heightmap for one column in world space.
+	 *
+	 * <p>The chunk is fetched explicitly because {@code World#getTopY} answers with the bottom of the world
+	 * for chunks that are not currently loaded, which would drop builds into the void. Results are cached
+	 * because generators ask about the same columns repeatedly while laying foundations.
+	 */
+	private int sample(int x, int z, Heightmap.Type type, Long2IntMap cache) {
 		BlockPos pos = toWorld(x, 0, z);
-		return world.getTopY(Heightmap.Type.OCEAN_FLOOR_WG, pos.getX(), pos.getZ()) - origin.getY();
-	}
+		long key = ChunkPos.toLong(pos.getX(), pos.getZ());
 
-	/** Local y of the first free space above the terrain in this column, counting water as terrain. */
-	public int surfaceY(int x, int z) {
-		BlockPos pos = toWorld(x, 0, z);
-		return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) - origin.getY();
-	}
+		if (cache.containsKey(key)) {
+			return cache.get(key);
+		}
 
-	public int localMinY() {
-		return pending.isEmpty() ? 0 : minY;
-	}
-
-	public int localMaxY() {
-		return pending.isEmpty() ? 0 : maxY;
-	}
-
-	public int localWidth() {
-		return pending.isEmpty() ? 0 : maxX - minX + 1;
-	}
-
-	public int localDepth() {
-		return pending.isEmpty() ? 0 : maxZ - minZ + 1;
-	}
-
-	public int localHeight() {
-		return pending.isEmpty() ? 0 : maxY - minY + 1;
+		WorldChunk chunk = world.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+		// sampleHeightmap answers with the highest matching block; callers want the free space above it.
+		int height = chunk.sampleHeightmap(type, pos.getX(), pos.getZ()) + 1;
+		cache.put(key, height);
+		return height;
 	}
 
 	/**
