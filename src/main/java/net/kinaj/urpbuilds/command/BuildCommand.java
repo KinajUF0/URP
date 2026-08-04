@@ -7,30 +7,26 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.kinaj.urpbuilds.build.BuildRegistry;
-import net.kinaj.urpbuilds.build.BuildType;
-import net.kinaj.urpbuilds.build.StructureGenerator;
+import net.kinaj.urpbuilds.build.BuildBlueprint;
+import net.kinaj.urpbuilds.build.BuildService;
+import net.kinaj.urpbuilds.build.SmartBuildResolver;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class BuildCommand {
-	private static final SimpleCommandExceptionType UNKNOWN_BUILD = new SimpleCommandExceptionType(
-			Component.translatable("command.urpbuilds.unknown")
-	);
 	private static final SimpleCommandExceptionType NEED_PLAYER = new SimpleCommandExceptionType(
 			Component.translatable("command.urpbuilds.need_player")
 	);
+	private static final SimpleCommandExceptionType EMPTY_REQUEST = new SimpleCommandExceptionType(
+			Component.translatable("command.urpbuilds.empty_request")
+	);
 
 	private static final SuggestionProvider<CommandSourceStack> BUILD_SUGGESTIONS = (context, builder) ->
-			SharedSuggestionProvider.suggest(BuildRegistry.suggestions(builder.getRemaining()), builder);
+			SharedSuggestionProvider.suggest(SmartBuildResolver.suggestions(builder.getRemaining()), builder);
 
 	private BuildCommand() {
 	}
@@ -47,6 +43,8 @@ public final class BuildCommand {
 								.executes(BuildCommand::executeList))
 						.then(Commands.literal("help")
 								.executes(BuildCommand::executeHelp))
+						.then(Commands.literal("examples")
+								.executes(BuildCommand::executeExamples))
 						.then(Commands.argument("request", StringArgumentType.greedyString())
 								.suggests(BUILD_SUGGESTIONS)
 								.executes(BuildCommand::executeBuild))
@@ -56,13 +54,16 @@ public final class BuildCommand {
 	private static int executeList(CommandContext<CommandSourceStack> context) {
 		CommandSourceStack source = context.getSource();
 		source.sendSuccess(() -> Component.translatable("command.urpbuilds.list.header"), false);
+		source.sendSuccess(() -> Component.translatable("command.urpbuilds.list.any"), false);
+		return 1;
+	}
 
-		for (BuildType type : BuildRegistry.allTypes()) {
-			source.sendSuccess(() -> Component.literal(" • ")
-					.append(type.getDisplayName())
-					.append(Component.literal(" (" + type.getId() + ")")), false);
+	private static int executeExamples(CommandContext<CommandSourceStack> context) {
+		CommandSourceStack source = context.getSource();
+		source.sendSuccess(() -> Component.translatable("command.urpbuilds.examples.header"), false);
+		for (String example : SmartBuildResolver.examples().stream().distinct().limit(30).toList()) {
+			source.sendSuccess(() -> Component.literal(" • " + example), false);
 		}
-
 		return 1;
 	}
 
@@ -71,6 +72,7 @@ public final class BuildCommand {
 		source.sendSuccess(() -> Component.translatable("command.urpbuilds.help.line1"), false);
 		source.sendSuccess(() -> Component.translatable("command.urpbuilds.help.line2"), false);
 		source.sendSuccess(() -> Component.translatable("command.urpbuilds.help.line3"), false);
+		source.sendSuccess(() -> Component.translatable("command.urpbuilds.help.line4"), false);
 		return 1;
 	}
 
@@ -81,26 +83,18 @@ public final class BuildCommand {
 			throw NEED_PLAYER.create();
 		}
 
-		String request = StringArgumentType.getString(context, "request");
-		BuildType buildType = BuildRegistry.resolve(request).orElseThrow(UNKNOWN_BUILD::create);
+		String request = StringArgumentType.getString(context, "request").trim();
+		if (request.isEmpty()) {
+			throw EMPTY_REQUEST.create();
+		}
 
-		ServerLevel level = player.level();
-		Direction facing = player.getDirection();
-		BlockPos origin = findBuildOrigin(level, player.blockPosition(), facing, buildType);
-
-		StructureGenerator.generate(level, origin, facing, buildType);
+		BuildBlueprint blueprint = SmartBuildResolver.resolve(request);
+		BuildService.buildForPlayer(player, request);
 
 		source.sendSuccess(
-				() -> Component.translatable("command.urpbuilds.success", buildType.getDisplayName()),
+				() -> Component.translatable("command.urpbuilds.success", blueprint.displayName()),
 				true
 		);
 		return 1;
-	}
-
-	private static BlockPos findBuildOrigin(ServerLevel level, BlockPos playerPos, Direction facing, BuildType type) {
-		int offset = Math.max(type.getWidth(), type.getDepth()) / 2 + 2;
-		BlockPos front = playerPos.relative(facing, offset);
-		int groundY = level.getHeight(Heightmap.Types.WORLD_SURFACE, front.getX(), front.getZ());
-		return new BlockPos(front.getX(), groundY, front.getZ());
 	}
 }

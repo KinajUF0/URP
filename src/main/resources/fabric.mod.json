@@ -16,6 +16,9 @@
 	"entrypoints": {
 		"main": [
 			"net.kinaj.urpbuilds.URPBuildsMod"
+		],
+		"client": [
+			"net.kinaj.urpbuilds.client.URPBuildsClient"
 		]
 	},
 	"depends": {

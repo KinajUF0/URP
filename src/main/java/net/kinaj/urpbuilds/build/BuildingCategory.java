@@ -1,0 +1,17 @@
+package net.kinaj.urpbuilds.build;
+
+public enum BuildingCategory {
+	RESIDENTIAL,
+	COMMERCIAL,
+	GOVERNMENT,
+	MEDICAL,
+	INDUSTRIAL,
+	TRANSPORT,
+	RELIGIOUS,
+	EDUCATION,
+	RECREATION,
+	COMMUNICATION,
+	INFRASTRUCTURE,
+	MILITARY,
+	GENERIC
+}

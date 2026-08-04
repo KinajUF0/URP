@@ -10,6 +10,17 @@ base {
 	archivesName = 'urpbuilds'
 }
 
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"urpbuilds" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
 repositories {
 }
 
