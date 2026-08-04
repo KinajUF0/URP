@@ -42,7 +42,7 @@ public final class QueryParser {
 		List<String> words = tokenize(input);
 
 		if (words.isEmpty()) {
-			return Result.failure("Пустой запрос. Напиши, что построить, например: особняк");
+			return Result.failure("Пустой запрос. Напиши, что построить, например: /urpbuild особняк");
 		}
 
 		BuildKind kind = null;
@@ -137,14 +137,17 @@ public final class QueryParser {
 				}
 			}
 
-			if (!paletteRequested) {
-				Palette matchedPalette = Palettes.match(word);
+			Palette matchedPalette = Palettes.match(word);
 
-				if (matchedPalette != null) {
+			if (matchedPalette != null) {
+				// Later material words are ignored rather than reported: "из тёмного дуба" is two words
+				// for one palette and the builder should not be told that one of them was skipped.
+				if (!paletteRequested) {
 					palette = matchedPalette;
 					paletteRequested = true;
-					continue;
 				}
+
+				continue;
 			}
 
 			if (isFiller(word)) {
@@ -155,7 +158,8 @@ public final class QueryParser {
 		}
 
 		if (kind == null) {
-			return Result.failure("Не понял, что построить: «" + input.trim() + "». Список построек: /urpbuild список");
+			return Result.failure("Не понял, что построить: «" + input.trim()
+					+ "». Список построек: /urpbuild list, подсказка: /urpbuild help");
 		}
 
 		if (pendingNumber != null) {
