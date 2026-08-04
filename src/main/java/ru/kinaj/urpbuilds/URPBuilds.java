@@ -86,7 +86,7 @@ public final class URPBuilds implements ModInitializer {
             return 0;
         }
 
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = source.getLevel();
         BlockPos target = player.blockPosition().relative(player.getDirection(), 12);
         BlockPos center = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, target);
         BuildPlan plan = BuildingTemplates.create(type, center);
