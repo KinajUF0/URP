@@ -1,0 +1,8 @@
+{
+	"key.urpbuilds.open_request": "Open URPBuilds request",
+	"key.category.urpbuilds.main": "URPBuilds",
+	"gui.urpbuilds.title": "URPBuilds — build request",
+	"gui.urpbuilds.hint": "Example: mansion, house, tower, castle...",
+	"gui.urpbuilds.submit": "Build",
+	"gui.urpbuilds.cancel": "Cancel"
+}

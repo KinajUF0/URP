@@ -1,0 +1,8 @@
+{
+	"key.urpbuilds.open_request": "Открыть запрос URPBuilds",
+	"key.category.urpbuilds.main": "URPBuilds",
+	"gui.urpbuilds.title": "URPBuilds — запрос на постройку",
+	"gui.urpbuilds.hint": "Например: особняк, дом, башня, замок...",
+	"gui.urpbuilds.submit": "Построить",
+	"gui.urpbuilds.cancel": "Отмена"
+}

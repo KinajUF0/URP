@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "urpbuilds",
+	"version": "${version}",
+	"name": "URPBuilds",
+	"description": "Мод для билдеров: введи запрос (например «особняк») — и постройка появится на месте. Creator: Kinaj",
+	"authors": [
+		"Kinaj"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/urpbuilds/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.kinaj.urpbuilds.URPBuildsMod"
+		],
+		"client": [
+			"com.kinaj.urpbuilds.client.URPBuildsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
