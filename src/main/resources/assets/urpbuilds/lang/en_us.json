@@ -1,0 +1,9 @@
+{
+	"command.urpbuilds.unknown": "Unknown build request. Use /urpbuild list",
+	"command.urpbuilds.need_player": "This command can only be used by a player",
+	"command.urpbuilds.list.header": "Available URPBuilds structures:",
+	"command.urpbuilds.help.line1": "§6URPBuilds§r — builder mod by Kinaj",
+	"command.urpbuilds.help.line2": "§e/urpbuild <request>§r — build a structure (e.g. mansion, house, tower)",
+	"command.urpbuilds.help.line3": "§e/urpbuild list§r — list all available structures",
+	"command.urpbuilds.success": "Structure \"%s\" built successfully!"
+}

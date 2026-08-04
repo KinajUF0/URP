@@ -1,0 +1,9 @@
+{
+	"command.urpbuilds.unknown": "Неизвестный запрос на постройку. Используйте /urpbuild list",
+	"command.urpbuilds.need_player": "Эту команду может выполнить только игрок",
+	"command.urpbuilds.list.header": "Доступные постройки URPBuilds:",
+	"command.urpbuilds.help.line1": "§6URPBuilds§r — мод для строителей от Kinaj",
+	"command.urpbuilds.help.line2": "§e/urpbuild <запрос>§r — построить здание (например: особняк, дом, башня)",
+	"command.urpbuilds.help.line3": "§e/urpbuild list§r — список всех доступных построек",
+	"command.urpbuilds.success": "Постройка «%s» успешно создана!"
+}

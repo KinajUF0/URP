@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "urpbuilds",
+	"version": "${version}",
+	"name": "URPBuilds",
+	"description": "Стройте здания по текстовому запросу: особняк, дом, башня и многое другое.",
+	"authors": [
+		"Kinaj"
+	],
+	"contact": {
+		"sources": "https://github.com/urp/urp"
+	},
+	"license": "MIT",
+	"icon": "assets/urpbuilds/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.kinaj.urpbuilds.URPBuildsMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
