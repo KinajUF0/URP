@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "urpbuilds",
+	"version": "${version}",
+	"name": "URPBuilds",
+	"description": "Инструмент для билдеров: описываешь постройку словами (\"особняк\", \"башня из камня\", \"мост\") — мод строит её на месте. Поддерживает предпросмотр, отмену и настраиваемые палитры блоков.",
+	"authors": [
+		"Kinaj"
+	],
+	"contact": {
+		"sources": "https://github.com/Kinaj/URP"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"ru.kinaj.urpbuilds.URPBuilds"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
