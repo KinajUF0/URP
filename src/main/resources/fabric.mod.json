@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "urpbuilds",
+  "version": "${version}",
+  "name": "URPBuilds",
+  "description": "Мод для билдеров: введите запрос (например, «особняк») — и постройка возведётся сама. Команды /build и /urpbuild.",
+  "authors": [
+    "Kinaj"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.kinaj.urpbuilds.URPBuilds"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "fabric": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
