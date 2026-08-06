@@ -1,0 +1,26 @@
+{
+  "urp.welcome": "Добро пожаловать, {green}{0}{default}! Ты играешь на карте {lightblue}{1}{default}.",
+  "urp.welcome.hint": "Напиши {green}!rules{default}, чтобы прочитать правила, и {green}!stats{default}, чтобы посмотреть свою статистику.",
+
+  "urp.announce.connect": "{green}{0}{default} зашёл на сервер.",
+  "urp.announce.disconnect": "{grey}{0}{default} покинул сервер.",
+  "urp.announce.broadcast": "{gold}Объявление:{default} {0}",
+  "urp.announce.usage": "Использование: {green}!announce <сообщение>{default}",
+
+  "urp.rules.header": "{gold}Правила сервера:{default}",
+  "urp.rules.reminder": "Не забывай про правила, напиши {green}!rules{default}, чтобы перечитать их.",
+  "urp.rules.line1": "{lightblue}1.{default} Уважай других игроков, без оскорблений и токсичности.",
+  "urp.rules.line2": "{lightblue}2.{default} Читы, скрипты и сторонний софт запрещены.",
+  "urp.rules.line3": "{lightblue}3.{default} Не убивай своих, не блокируй и не кемпи респ.",
+  "urp.rules.line4": "{lightblue}4.{default} Реклама других серверов в чате и в голосе запрещена.",
+  "urp.rules.line5": "{lightblue}5.{default} Решение администрации окончательное, жалобы — в наш Discord.",
+
+  "urp.stats.personal": "На этой карте: {green}{0}{default} убийств, {red}{1}{default} смертей, {lightblue}{2}{default} помощи, K/D {gold}{3}{default}, HS {gold}{4}%{default}",
+  "urp.stats.summary": "Итог карты: {green}{0}{default} убийств, {red}{1}{default} смертей, {lightblue}{2}{default} помощи, K/D {gold}{3}{default}",
+  "urp.stats.top.header": "{gold}Лучшие игроки на {0}:{default}",
+  "urp.stats.top.line": "{lightblue}{0}.{default} {1} — {green}{2}{default} убийств / {red}{3}{default} смертей",
+  "urp.stats.empty": "На этой карте ещё никто не открыл счёт.",
+  "urp.stats.disabled": "Статистика на сервере отключена.",
+
+  "urp.no.permission": "Для этой команды нужен флаг {gold}{0}{default}."
+}

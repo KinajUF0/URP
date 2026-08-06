@@ -1,0 +1,26 @@
+{
+  "urp.welcome": "Welcome, {green}{0}{default}! You are playing on {lightblue}{1}{default}.",
+  "urp.welcome.hint": "Type {green}!rules{default} to read the server rules and {green}!stats{default} to see your score.",
+
+  "urp.announce.connect": "{green}{0}{default} joined the server.",
+  "urp.announce.disconnect": "{grey}{0}{default} left the server.",
+  "urp.announce.broadcast": "{gold}Announcement:{default} {0}",
+  "urp.announce.usage": "Usage: {green}!announce <message>{default}",
+
+  "urp.rules.header": "{gold}Server rules:{default}",
+  "urp.rules.reminder": "Remember the rules, type {green}!rules{default} to read them again.",
+  "urp.rules.line1": "{lightblue}1.{default} Respect other players, no insults or hate speech.",
+  "urp.rules.line2": "{lightblue}2.{default} No cheats, scripts or third party software.",
+  "urp.rules.line3": "{lightblue}3.{default} No team killing, blocking or spawn camping abuse.",
+  "urp.rules.line4": "{lightblue}4.{default} No advertising other servers in chat or voice.",
+  "urp.rules.line5": "{lightblue}5.{default} Admin decisions are final, report issues on our Discord.",
+
+  "urp.stats.personal": "This map: {green}{0}{default} kills, {red}{1}{default} deaths, {lightblue}{2}{default} assists, K/D {gold}{3}{default}, HS {gold}{4}%{default}",
+  "urp.stats.summary": "Map result: {green}{0}{default} kills, {red}{1}{default} deaths, {lightblue}{2}{default} assists, K/D {gold}{3}{default}",
+  "urp.stats.top.header": "{gold}Top players on {0}:{default}",
+  "urp.stats.top.line": "{lightblue}{0}.{default} {1} — {green}{2}{default} kills / {red}{3}{default} deaths",
+  "urp.stats.empty": "Nobody scored on this map yet.",
+  "urp.stats.disabled": "Statistics are disabled on this server.",
+
+  "urp.no.permission": "You need the {gold}{0}{default} flag to use this command."
+}

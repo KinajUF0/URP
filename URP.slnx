@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UrpEssentials/UrpEssentials.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UrpEssentials.Tests/UrpEssentials.Tests.csproj" />
+  </Folder>
+</Solution>
